@@ -1,5 +1,5 @@
 
-# 🌿 Medicinal Plant Identification Using Deep Learning
+#  Medicinal Plant Identification Using Deep Learning
 
 ## Project Overview
 
