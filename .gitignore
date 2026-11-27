@@ -1,0 +1,14 @@
+.venv*/
+venv*/
+env/
+Lib/
+Scripts/
+site-packages/
+__pycache__/
+*.pyc
+*.dll
+.env
+train/
+test/
+uploads/
+.ipynb_checkpoints/

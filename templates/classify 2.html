@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Medicinal Plant Identification using CNN-VGG-16 MODEL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.7.5/css/bulma.min.css">
+    <script defer src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"></script>
+    <style>
+        .hero {
+            background: black url(static/images/bg.jpeg) center / cover;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="hero is-fullheight" has-background-black>
+    <section class="section">
+        <div class="container">
+            <h1 class="title" style="font-size:2.5rem">
+                Medicinal Plant Identification using CNN-VGG-16 MODEL 
+            </h1>
+            <p class="subsubtitle">
+                by <strong>Python</strong>
+            </p>
+        </div>
+    </section>
+
+    <div class="columns">
+        <div class="column is-narrow">
+        </div>
+
+        <div class="column is-one-third has-text-centered">
+            <img class="pred_img" src="{{ url_for('send_file', filename=image_file_name)}}"/>
+        </div>
+
+        <div class="column is-one-quarter" style="font-size:2.5rem">
+            <h2 id="pred" style="color:white">
+                This is a <span style="font-weight: bold; color:whitesmoke;">{{ label }}</span>
+            </h2>
+
+            <h2 style="font-size: 2rem">
+                Confidence: <span style="font-weight: bold; color:whitesmoke;">{{ prob }}</span>
+            </h2>
+
+            <!-- Display label details based on the predicted label -->
+            <div id="labelDetails" style="color:white; margin-top: 20px;">
+                {% if label == 'Aloevera' %}
+                    <p>WET-STATE-USES:treat skin problems (burns, wounds, and anti-inflammatory processes)</p>
+                    <p>DRY-STATE-USES:It may improve skin and prevent wrinkles</p>
+                {% elif label == 'ashoka' %}
+                    <p>WET-STATE-USES:Ashoka helps to gynecological and menstrual problems,irregular periods</p>
+                    <p>DRY-STATE-USES:Antioxidant effects"</p>
+                {% elif label == 'Bringaraja' %}
+                    <p>WET-STATE-USES:hair fall, dandruff, premature graying, and also strengthen hair</p>
+                    <p>DRY-STATE-USES:skin infections like dermatitis and eczema</p>
+                {% elif label == 'Coriender' %}
+                    <p>WET-STATE-USES:boost your immunity,ease digestion, aids blood sugar levels</p>
+                    <p>DRY-STATE-USES:Cholesterol Reduction</p>
+                {% elif label == 'Curry Leaves' %}
+                    <p>WET-STATE-USES:It helps in the treatment of diarrhea, diabetes, morning sickness</p>
+                    <p>DRY-STATE-USES:Hair and Skin Health</p>
+                {% elif label == 'Eucalyptus' %}
+                    <p>WET-STATE-USES:eucalyptus steam to help treat bronchitis, coughs</p>
+                    <p>DRY-STATE-USES:Antioxidant</p>
+                {% elif label == 'Henna' %}
+                    <p>WET-STATE-USES:applied directly to the affected area for dandruff,fungal infections</p>
+                    <p>DRY-STATE-USES:Hair and Scalp Health</p>
+                {% elif label == 'Hibiscus' %}
+                    <p>WET-STATE-USES:treat ailments such as liver problems and high blood pressure</p>
+                    <p>DRY-STATE-USES:Weight Management</p>
+                {% elif label == 'Neem' %}
+                    <p>WET-STATE-USES:various skin problems like acne, pimples, skin rashes and skin allergies</p>
+                    <p>DRY-STATE-USES:Dental Care</p>
+                {% else %}
+                    <p>WET-STATE-USES:swelling, itching, and blistering</p>
+                    <p>DRY-STATE-USES:dermatitis or skin rashes</p>
+                {% endif %}
+            </div>
+
+            <br>
+            <a href="/" class="button is-black is-inverted is-outlined" style="font-size:1.5rem">Back to Home</a>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+        </div>
+    </section>
+</section>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

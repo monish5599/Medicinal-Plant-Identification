@@ -1,0 +1,4 @@
+tensorflow>=2.16,<2.22
+flask>=3,<4
+pillow
+numpy

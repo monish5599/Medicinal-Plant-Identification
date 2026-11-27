@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plant Disease Identification using CNN-DENSE MODEL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.7.5/css/bulma.min.css">
+    <script defer src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"></script>
+    <style>
+        .hero {
+            background: black url(static/images/bg.jpeg) center / cover;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="hero is-fullheight" has-background-black>
+    <section class="section">
+        <div class="container">
+            <h1 class="title" style="font-size:2.5rem">
+                Plant Disease Identification using CNN-DENSE MODEL
+            </h1>
+            <p class="subsubtitle">
+                by <strong>Python</strong>
+            </p>
+        </div>
+    </section>
+
+    <div class="columns">
+        <div class="column is-narrow"></div>
+
+        <div class="column is-one-third has-text-centered">
+            <img class="pred_img" src="{{ url_for('send_file', filename=image_file_name) }}"/>
+        </div>
+
+        <div class="column is-one-quarter" style="font-size:2.5rem">
+            <h2 id="pred" style="color:white">
+                This is a <span style="font-weight: bold; color:whitesmoke;">{{ label }}</span>
+            </h2>
+
+            <h2 style="font-size: 2rem">
+                Confidence: <span style="font-weight: bold; color:whitesmoke;">{{ prob }}</span>
+            </h2>
+
+            <!-- Display label details based on the predicted label -->
+            <div id="labelDetails" style="color:white; margin-top: 20px;">
+                {% if label == 'Apple___Apple_scab' %}
+                    <p>WET-STATE-USES: Apply fungicide spray and remove infected leaves to prevent spread.</p>
+                    <p>DRY-STATE-USES: Avoid overhead watering and ensure good air circulation.</p>
+                {% elif label == 'Apple___Black_rot' %}
+                    <p>WET-STATE-USES: Use copper-based fungicides early to reduce fungal spread.</p>
+                    <p>DRY-STATE-USES: Remove and dispose of affected fruits to stop further infection.</p>
+                {% elif label == 'Apple___Cedar_apple_rust' %}
+                    <p>WET-STATE-USES: Prune galls and apply fungicides in early spring for prevention.</p>
+                    <p>DRY-STATE-USES: Plant resistant apple varieties to reduce infection risk.</p>
+                {% elif label == 'Apple___healthy' %}
+                    <p>WET-STATE-USES: Maintain proper watering and balanced nutrients for plant health.</p>
+                    <p>DRY-STATE-USES: Regularly inspect plants and use organic disease prevention methods.</p>
+                {% elif label == 'Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot' %}
+                    <p>WET-STATE-USES: Use resistant hybrids and apply fungicide at early infection stages.</p>
+                    <p>DRY-STATE-USES: Rotate crops annually and maintain field hygiene.</p>
+                {% elif label == 'Corn_(maize)___Common_rust_' %}
+                    <p>WET-STATE-USES: Apply sulfur-based fungicides at the first sign of rust.</p>
+                    <p>DRY-STATE-USES: Avoid planting susceptible corn varieties in humid areas.</p>
+                {% elif label == 'Corn_(maize)___healthy' %}
+                    <p>WET-STATE-USES: Ensure good soil health and nitrogen balance for strong resistance.</p>
+                    <p>DRY-STATE-USES: Remove infected leaves and avoid excessive nitrogen fertilizers.</p>
+                {% elif label == 'Corn_(maize)___Northern_Leaf_Blight' %}
+                    <p>WET-STATE-USES: Apply foliar fungicide and plant disease-resistant corn varieties.</p>
+                    <p>DRY-STATE-USES: Provide adequate spacing between plants to improve airflow.</p>
+                {% elif label == 'Tomato___Bacterial_spot' %}
+                    <p>WET-STATE-USES: Use copper sprays and bactericides to control bacterial infections.</p>
+                    <p>DRY-STATE-USES: Water plants at the base to prevent bacterial spread.</p>
+                {% elif label == 'Tomato___Early_blight' %}
+                    <p>WET-STATE-USES: Prune infected leaves and apply a copper-based fungicide.</p>
+                    <p>DRY-STATE-USES: Use mulch to prevent soil-borne fungi from splashing onto leaves.</p>
+                {% elif label == 'Tomato___healthy' %}
+                    <p>WET-STATE-USES: Ensure optimal soil nutrients and moisture levels.</p>
+                    <p>DRY-STATE-USES: Practice crop rotation and ensure proper plant spacing.</p>
+                {% elif label == 'Tomato___Late_blight' %}
+                    <p>WET-STATE-USES: Apply fungicides and remove infected plant debris.</p>
+                    <p>DRY-STATE-USES: Avoid watering late in the day to reduce moisture on leaves.</p>
+                {% elif label == 'Tomato___Leaf_Mold' %}
+                    <p>WET-STATE-USES: Improve ventilation in greenhouses and avoid excessive humidity.</p>
+                    <p>DRY-STATE-USES: Apply biofungicides and remove infected leaves early.</p>
+                {% elif label == 'Tomato___Septoria_leaf_spot' %}
+                    <p>WET-STATE-USES: Use organic fungicides like neem oil to prevent further spread.</p>
+                    <p>DRY-STATE-USES: Avoid water splashes on leaves and maintain dry foliage.</p>
+                {% elif label == 'Tomato___Tomato_mosaic_virus' %}
+                    <p>WET-STATE-USES: Remove infected plants immediately and control insect vectors.</p>
+                    <p>DRY-STATE-USES: Use virus-resistant tomato varieties for long-term prevention.</p>
+                {% endif %}
+            </div>
+
+            <br>
+            <a href="/" class="button is-black is-inverted is-outlined" style="font-size:1.5rem">Back to Home</a>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+        </div>
+    </section>
+</section>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
